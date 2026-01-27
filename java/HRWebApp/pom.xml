@@ -30,9 +30,16 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>com.oracle.jdbc</groupId>
+      <groupId>com.oracle.database.jdbc</groupId>
       <artifactId>ojdbc8</artifactId>
-      <version>12.2.0.1</version>
+      <version>21.18.0.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>com.oracle.database.jdbc</groupId>
+      <artifactId>ojdbc8-production</artifactId>
+      <version>21.18.0.0</version>
+      <type>pom</type>
     </dependency>
   </dependencies>
   <build>
@@ -52,6 +59,17 @@
 
  <repositories>
     <repository>
+      <id>central</id>
+      <name>Maven Central</name>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <repository>
       <id>maven.oracle.com</id>
       <name>oracle-maven-repo</name>
       <url>https://maven.oracle.com</url>
@@ -64,6 +82,17 @@
   </repositories>
 
  <pluginRepositories>
+    <pluginRepository>
+      <id>central</id>
+      <name>Maven Central</name>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <releases>
+        <enabled>true</enabled>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
     <pluginRepository>
       <id>maven.oracle.com</id>
       <name>oracle-maven-repo</name>
