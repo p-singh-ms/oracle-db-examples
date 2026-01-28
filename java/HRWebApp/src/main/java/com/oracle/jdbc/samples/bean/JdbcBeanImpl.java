@@ -23,7 +23,7 @@ public class JdbcBeanImpl implements JdbcBean {
 
   public static Connection getConnection() throws SQLException {
     DriverManager.registerDriver(new oracle.jdbc.OracleDriver());
-    Connection connection = DriverManager.getConnection("jdbc:oracle:thin:@//myorclhost:1521/myorcldbservice", "hr", "hr");
+    Connection connection = DriverManager.getConnection("jdbc:oracle:thin:@//13.84.169.179:1521/orcl", "HR", "EarlGreyTea$");
     
     return connection;
   }
