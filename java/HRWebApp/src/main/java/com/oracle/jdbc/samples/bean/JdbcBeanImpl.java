@@ -59,7 +59,7 @@ public class JdbcBeanImpl implements JdbcBean {
          ResultSet resultSet = statement.executeQuery(EMPLOYEE_SELECT)) {
       mapEmployees(resultSet, returnValue);
     } catch (SQLException ex) {
-      logger.log(Level.SEVERE, null, ex);
+      logger.log(Level.SEVERE, "Error fetching employees", ex);
     }
 
     return returnValue;
@@ -79,7 +79,7 @@ public class JdbcBeanImpl implements JdbcBean {
         }
       }
     } catch (SQLException ex) {
-      logger.log(Level.SEVERE, null, ex);
+      logger.log(Level.SEVERE, "Error fetching employee by id", ex);
     }
 
     return returnValue;
@@ -102,7 +102,7 @@ public class JdbcBeanImpl implements JdbcBean {
         mapEmployees(resultSet, returnValue);
       }
     } catch (SQLException ex) {
-      logger.log(Level.SEVERE, null, ex);
+      logger.log(Level.SEVERE, "Error fetching employees by first name", ex);
     }
 
     return returnValue;
