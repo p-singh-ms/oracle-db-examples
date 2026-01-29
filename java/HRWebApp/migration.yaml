@@ -3,6 +3,7 @@ migration:
   workspace: java/HRWebApp
   goal: "Oracle JDBC webapp migration to Postgres with dual-run support"
   date: "2026-01-29"
+  status: "Postgres default verified"
 
 inventory:
   connection:
@@ -56,12 +57,19 @@ minimum_schema:
 
 runtime_config:
   env_vars:
-    DB_VENDOR: "oracle|postgres"
+    DB_VENDOR: "postgres (default) | oracle (escape hatch)"
     JDBC_URL: "jdbc:postgresql://localhost:55432/hrwebapp"
     DB_USER: "hr"
-    DB_PASSWORD: "hrpw"
+    DB_PASSWORD: "<set via secret/env>"
   tomcat:
     setenv_sh: /opt/homebrew/opt/tomcat@9/libexec/bin/setenv.sh
+  secrets:
+    guidance: "Do not store passwords in repo; inject via environment or secret store."
+  escape_hatch:
+    DB_VENDOR: "oracle"
+    JDBC_URL: "jdbc:oracle:thin:@//<host>:1521/<service>"
+    DB_USER: "<oracle user>"
+    DB_PASSWORD: "<oracle password>"
 
 local_services:
   postgres:
@@ -77,9 +85,13 @@ verification:
     postgres: verify/postgres_checks.sql
     oracle: verify/oracle_checks.sql
     shared: verify/checks.sql
+    runner: verify/run_checks.sh
+    oracle_client_supported: "sqlplus or sqlcl (sql)"
   smoke:
     script: verify/smoke.sh
     base_url_default: http://localhost:8080/JdbcWebSamples
+  run_all:
+    script: verify/run_all.sh
   outputs:
     results_dir: verify/results
     checks_diff: verify/results/checks_diff.json
