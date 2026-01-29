@@ -1,0 +1,50 @@
+{
+  "postgres": {
+    "employees.count": "10",
+    "employees.min_id": "100",
+    "employees.max_id": "109",
+    "employees.sample_100": "100|Steven|King|SKING@example.com|24000.00",
+    "employees.sample_101": "101|Neena|Kochhar|NKOCHHAR@example.com|17000.00",
+    "employees.sum_salary": "107800.00",
+    "employees.avg_salary": "10780.0000000000000000"
+  },
+  "oracle": {
+    "employees.count": "108",
+    "employees.min_id": "100",
+    "employees.max_id": "209",
+    "employees.sample_100": "100|Steven|King|SKING|24000",
+    "employees.sample_101": "101|Neena|Kochhar|NKOCHHAR|17000",
+    "employees.sum_salary": "793241",
+    "employees.avg_salary": "7344.82407407407407407407407407407407407"
+  },
+  "diff": {
+    "employees.avg_salary": {
+      "postgres": "10780.0000000000000000",
+      "oracle": "7344.82407407407407407407407407407407407"
+    },
+    "employees.count": {
+      "postgres": "10",
+      "oracle": "108"
+    },
+    "employees.max_id": {
+      "postgres": "109",
+      "oracle": "209"
+    },
+    "employees.min_id": {
+      "postgres": "100",
+      "oracle": "100"
+    },
+    "employees.sample_100": {
+      "postgres": "100|Steven|King|SKING@example.com|24000.00",
+      "oracle": "100|Steven|King|SKING|24000"
+    },
+    "employees.sample_101": {
+      "postgres": "101|Neena|Kochhar|NKOCHHAR@example.com|17000.00",
+      "oracle": "101|Neena|Kochhar|NKOCHHAR|17000"
+    },
+    "employees.sum_salary": {
+      "postgres": "107800.00",
+      "oracle": "793241"
+    }
+  }
+}

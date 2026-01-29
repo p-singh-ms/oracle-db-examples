@@ -16,10 +16,17 @@ if command -v psql >/dev/null 2>&1; then
   psql -f verify/postgres_checks.sql > "$OUT_DIR/postgres_checks.out"
 fi
 
-# Oracle checks (requires sqlplus)
+# Oracle checks (sqlplus or sqlcl)
 if command -v sqlplus >/dev/null 2>&1; then
-  ORACLE_CONNECT="${ORACLE_CONNECT:-hr/welcome@//localhost:1521/orcl}"
-  sqlplus -s "$ORACLE_CONNECT" @verify/oracle_checks.sql > "$OUT_DIR/oracle_checks.out"
+    ORACLE_CONNECT="${ORACLE_CONNECT:-hr/welcome@//localhost:1521/orcl}"
+    sqlplus -s "$ORACLE_CONNECT" @verify/oracle_checks.sql > "$OUT_DIR/oracle_checks.out"
+elif command -v sql >/dev/null 2>&1; then
+    ORACLE_CONNECT="${ORACLE_CONNECT:-hr/welcome@//localhost:1521/orcl}"
+    sql -S /nolog <<EOF > "$OUT_DIR/oracle_checks.out"
+connect $ORACLE_CONNECT
+@verify/oracle_checks.sql
+exit
+EOF
 fi
 
 # JSON diff format
@@ -36,6 +43,8 @@ def parse_checks(path):
     for line in path.read_text().splitlines():
         line = line.strip()
         if not line:
+            continue
+        if line.lower().startswith('field separator is'):
             continue
         # Expect format: name|value
         if '|' not in line:
