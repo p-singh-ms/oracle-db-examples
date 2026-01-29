@@ -1,0 +1,10 @@
+{
+  "base_url": "http://localhost:8080/JdbcWebSamples",
+  "login_user": "hrstaff",
+  "artifacts": {
+    "list": "list.json",
+    "employee_100": "employee_100.json",
+    "employee_by_name": "employee_by_name.json",
+    "increment_salary": "increment_salary.json"
+  }
+}

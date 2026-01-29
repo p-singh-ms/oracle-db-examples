@@ -1,0 +1,9 @@
+Output format is unaligned.
+Field separator is "|".
+employees.count|10
+employees.min_id|100
+employees.max_id|109
+employees.sample_100|100|Steven|King|SKING@example.com|24000.00
+employees.sample_101|101|Neena|Kochhar|NKOCHHAR@example.com|17000.00
+employees.sum_salary|107800.00
+employees.avg_salary|10780.0000000000000000

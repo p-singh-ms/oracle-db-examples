@@ -1,0 +1,152 @@
+migration:
+  app: HRWebApp
+  workspace: java/HRWebApp
+  goal: "Oracle JDBC webapp migration to Postgres with dual-run support"
+  date: "2026-01-29"
+  status: "Postgres default verified"
+
+inventory:
+  connection:
+    oracle:
+      driver: oracle.jdbc.OracleDriver
+      url: jdbc:oracle:thin:@//13.84.169.179:1521/orcl
+      user_env: DB_USER
+      password_env: DB_PASSWORD
+    postgres:
+      driver: org.postgresql.Driver
+      url: jdbc:postgresql://localhost:55432/hrwebapp
+      user_env: DB_USER
+      password_env: DB_PASSWORD
+  db_touchpoints:
+    tables:
+      - employees
+    columns:
+      - employees.employee_id
+      - employees.first_name
+      - employees.last_name
+      - employees.email
+      - employees.phone_number
+      - employees.job_id
+      - employees.salary
+    operations:
+      - SELECT employees (list)
+      - SELECT employees by id
+      - SELECT employees by first_name LIKE
+      - UPDATE employees (tiered salary hikes)
+    stored_programs:
+      - refcur_pkg.incrementsalary (Oracle only)
+
+minimum_schema:
+  postgres:
+    tables:
+      employees:
+        columns:
+          employee_id: "integer identity primary key"
+          first_name: "text not null"
+          last_name: "text not null"
+          email: "text not null"
+          phone_number: "text"
+          job_id: "text not null"
+          salary: "numeric(12,2) not null"
+        indexes:
+          - idx_employees_first_name (first_name)
+          - idx_employees_salary (salary)
+    files:
+      ddl: schema.sql
+      seed: seed.sql
+
+runtime_config:
+  env_vars:
+    DB_VENDOR: "postgres (default) | oracle (escape hatch)"
+    JDBC_URL: "jdbc:postgresql://localhost:55432/hrwebapp"
+    DB_USER: "hr"
+    DB_PASSWORD: "<set via secret/env>"
+  tomcat:
+    setenv_sh: /opt/homebrew/opt/tomcat@9/libexec/bin/setenv.sh
+  secrets:
+    guidance: "Do not store passwords in repo; inject via environment or secret store."
+  escape_hatch:
+    DB_VENDOR: "oracle"
+    JDBC_URL: "jdbc:oracle:thin:@//<host>:1521/<service>"
+    DB_USER: "<oracle user>"
+    DB_PASSWORD: "<oracle password>"
+
+local_services:
+  postgres:
+    docker_compose: docker-compose.yml
+    host_port: 55432
+    container_port: 5432
+    db_name: hrwebapp
+    user: hr
+
+verification:
+  harness_dir: verify/
+  sql_checks:
+    postgres: verify/postgres_checks.sql
+    oracle: verify/oracle_checks.sql
+    shared: verify/checks.sql
+    runner: verify/run_checks.sh
+    oracle_client_supported: "sqlplus or sqlcl (sql)"
+  smoke:
+    script: verify/smoke.sh
+    base_url_default: http://localhost:8080/JdbcWebSamples
+  run_all:
+    script: verify/run_all.sh
+  outputs:
+    results_dir: verify/results
+    checks_diff: verify/results/checks_diff.json
+    smoke_results: verify/results/smoke_results.json
+    list: verify/results/list.json
+    employee_100: verify/results/employee_100.json
+    employee_by_name: verify/results/employee_by_name.json
+    increment_salary: verify/results/increment_salary.json
+
+portability_backlog:
+  - rank: 1
+    item: "Remove Oracle REF CURSOR stored proc dependency"
+    risk: high
+    effort: medium
+    affected:
+      - java/HRWebApp/src/main/java/com/oracle/jdbc/samples/bean/JdbcBeanImpl.java
+      - java/HRWebApp/src/main/resources/SalaryHikeSP.sql
+  - rank: 2
+    item: "Remove Oracle JDBC cursor types (OracleTypes.CURSOR)"
+    risk: high
+    effort: low
+    affected:
+      - java/HRWebApp/src/main/java/com/oracle/jdbc/samples/bean/JdbcBeanImpl.java
+  - rank: 3
+    item: "Externalize DB defaults (remove hard-coded Oracle URL/creds)"
+    risk: high
+    effort: low
+    affected:
+      - java/HRWebApp/src/main/java/com/oracle/jdbc/samples/config/DatabaseConfig.java
+  - rank: 4
+    item: "SQL function replacements (NVL -> COALESCE)"
+    risk: medium
+    effort: low
+    affected:
+      - java/HRWebApp/src/main/resources/SalaryHikeSP.java
+  - rank: 5
+    item: "Identifier casing strategy (unquoted lowercase schema)"
+    risk: medium
+    effort: low
+    affected:
+      - java/HRWebApp/src/main/java/com/oracle/jdbc/samples/bean/JdbcBeanImpl.java
+  - rank: 6
+    item: "Pagination patterns (LIMIT/OFFSET vs ROWNUM)"
+    risk: medium
+    effort: medium
+    affected:
+      - java/HRWebApp/src/main/java/com/oracle/jdbc/samples/bean/JdbcBeanImpl.java
+  - rank: 7
+    item: "Date/time edge cases (CURRENT_TIMESTAMP, UTC)"
+    risk: medium
+    effort: low
+    affected: []
+  - rank: 8
+    item: "Transaction boundaries parity for salary increment"
+    risk: low
+    effort: low
+    affected:
+      - java/HRWebApp/src/main/java/com/oracle/jdbc/samples/bean/JdbcBeanImpl.java

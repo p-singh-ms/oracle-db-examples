@@ -1,0 +1,18 @@
+Connection Warnings:
+ORA-28002: the password will expire within 6 days
+
+https://docs.oracle.com/error-help/db/ora-28002/
+employees.count|108                          
+
+employees.min_id|100                                  
+
+employees.max_id|209                                  
+
+employees.sample_100|100|Steven|King|SKING|24000                                                                        
+
+employees.sample_101|101|Neena|Kochhar|NKOCHHAR|17000                                                                   
+
+employees.sum_salary|793241                                 
+
+employees.avg_salary|7344.82407407407407407407407407407407407    
+
