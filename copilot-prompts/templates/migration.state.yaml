@@ -1,0 +1,38 @@
+schema_version: 1
+
+folder:
+  root_path: "."
+  tracking_started_utc: null
+  last_updated_utc: null
+
+milestones:
+  analysis_complete: false
+  conversion_in_progress: false
+  verification_complete: false
+  report_generated: false
+
+metrics:
+  totals:
+    relevant_files: 0
+    completed_files: 0
+    in_progress_files: 0
+    blocked_files: 0
+    changed_files: 0
+    no_change_needed_files: 0
+    not_started_files: 0
+  by_change_type:
+    db_connection: {done: 0, total: 0}
+    sql_syntax: {done: 0, total: 0}
+    datatype_mapping: {done: 0, total: 0}
+    sequence_identity: {done: 0, total: 0}
+    proc_func_calls: {done: 0, total: 0}
+    error_handling_txn: {done: 0, total: 0}
+    performance_porting: {done: 0, total: 0}
+    build_test: {done: 0, total: 0}
+    runtime_config: {done: 0, total: 0}
+
+work_index:
+  file_progress_csv: "migration.file_progress.csv"
+  file_findings_jsonl: "migration.file_findings.jsonl"
+
+notes: []
