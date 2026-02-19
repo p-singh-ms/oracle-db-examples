@@ -1,0 +1,46 @@
+schema_version: 1
+
+folder:
+  root_path: "."
+  last_scanned_utc: null
+  inputs:
+    coding_notes_ref: ".github/postgres-migrations/Lufthansa Netprice 2/results/application_guidance/coding_notes.md"
+    postgres_context:
+      instance_label: ""
+      version: ""
+      extensions_observed: []
+
+inventory:
+  totals:
+    files_scanned: 0
+    relevant_files: 0
+    excluded_files: 0
+  rules:
+    exclude_globs: ["**/vendor/**", "**/third_party/**", "**/generated/**"]
+    relevant_globs: ["**/*"]
+
+findings_summary:
+  oracle_signals:
+    rownum: {files: 0, occurrences: 0}
+    sysdate: {files: 0, occurrences: 0}
+    sequences_nextval: {files: 0, occurrences: 0}
+    oracle_packages: {files: 0, occurrences: 0}
+    oracle_client_libs: {files: 0, occurrences: 0}
+  change_type_counts:
+    db_connection: {files: 0, occurrences: 0}
+    sql_syntax: {files: 0, occurrences: 0}
+    datatype_mapping: {files: 0, occurrences: 0}
+    sequence_identity: {files: 0, occurrences: 0}
+    proc_func_calls: {files: 0, occurrences: 0}
+    error_handling_txn: {files: 0, occurrences: 0}
+    performance_porting: {files: 0, occurrences: 0}
+    build_test: {files: 0, occurrences: 0}
+    runtime_config: {files: 0, occurrences: 0}
+
+db_object_lookups:
+  tables: []
+  functions: []
+  triggers: []
+
+manual_review_queue:
+  items: []
